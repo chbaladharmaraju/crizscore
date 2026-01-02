@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/* =========================================================
+   GLOBAL RESET / BASE
+   ========================================================= */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   HERO DECORATIONS (BAT & BALL)
+   ========================================================= */
+
+.hero-bat,
+.hero-ball {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: center;
+  transition:
+    transform 420ms cubic-bezier(.2, .9, .2, 1),
+    width 300ms ease,
+    bottom 300ms ease,
+    right 300ms ease,
+    left 300ms ease;
+  transform-style: preserve-3d;
+}
+
+/* -------------------------
+   MOBILE DEFAULT (BASE)
+   ------------------------- */
+.hero-bat {
+  left: 50%;
+  bottom: -3.5rem;
+  width: 7.5rem;
+  transform: translateX(-50%) translateZ(28px) rotate(-10deg);
+  z-index: 20;
+  filter: drop-shadow(0 18px 32px rgba(10, 20, 50, 0.18));
+}
+
+.hero-ball {
+  left: 50%;
+  bottom: 0.8rem;
+  width: 3.5rem;
+  transform: translateX(-50%) translateZ(18px) rotate(6deg);
+  z-index: 22;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.18));
+}
+
+/* -------------------------
+   TABLET & DESKTOP
+   ------------------------- */
+@media (min-width: 768px) {
+  .hero-bat {
+    left: auto;
+    right: -6%;
+    bottom: -8%;
+    width: 14rem;
+    transform: translateZ(80px) rotate(-14deg);
+    filter: drop-shadow(0 24px 48px rgba(10, 20, 50, 0.28));
+  }
+
+  .hero-ball {
+    left: auto;
+    right: 22%;
+    bottom: 1rem;
+    width: 3.25rem;
+    transform: translateZ(46px) rotate(8deg);
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-bat {
+    width: 18rem;
+    right: -7%;
+  }
+
+  .hero-ball {
+    width: 4.25rem;
+    right: 20%;
+  }
+}
+
+/* =========================================================
+   TITLE + LIVE INDICATOR
+   ========================================================= */
+
+.title {
+  font-size: clamp(20px, 2.4vw, 32px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-left: 34px;
+  background: linear-gradient(
+    90deg,
+    #0ea5ff 0%,
+    #6b21a8 50%,
+    #dc2626 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.live-title {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.live-title .dot-base {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: royalblue;
+  z-index: 3;
+}
+
+.live-title .dot-pulse {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) scale(1);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: royalblue;
+  opacity: 0.9;
+  z-index: 2;
+  animation: livePulse 1000ms linear infinite;
+}
+
+@keyframes livePulse {
+  0% {
+    transform: translateY(-50%) scale(0.95);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(-50%) scale(1.8);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(-50%) scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   🔥 MOBILE BUTTON OVERLAP FIX (CRITICAL)
+   ========================================================= */
+
+@media (max-width: 767px) {
+
+  /* Reserve space INSIDE hero */
+  .hero-safe {
+    padding-bottom: 9rem; /* ensures buttons are NEVER overlapped */
+  }
+
+  /* Move bat well BELOW buttons */
+  .hero-bat {
+    left: 50%;
+    bottom: -7.2rem;
+    width: 6.2rem;
+    transform: translateX(-50%) rotate(-15deg);
+    z-index: 10;
+  }
+
+  /* Keep ball below buttons but above bat */
+  .hero-ball {
+    left: 50%;
+    bottom: -1.2rem;
+    width: 2.8rem;
+    transform: translateX(-50%) rotate(12deg);
+    z-index: 11;
+  }
+}
+
+/* =========================================================
+   OPTIONAL: EXTRA SMALL PHONES (≤360px)
+   ========================================================= */
+
+@media (max-width: 360px) {
+  .hero-safe {
+    padding-bottom: 10rem;
+  }
+
+  .hero-bat {
+    width: 5.8rem;
+  }
+
+  .hero-ball {
+    width: 2.6rem;
+  }
+}
+
